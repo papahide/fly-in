@@ -1,0 +1,19 @@
+[project]
+name = "fly-in"
+version = "0.1.0"
+description = "Drone flying program"
+readme = "README.md"
+authors = [
+    { name = "paapahid", email = "paapahid@student.42.fr" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "flake8>=7.5.0",
+    "mypy>=2.4.1",
+]
+
+[tool.mypy]
+exclude = ["\\.venv"]
