@@ -4,6 +4,9 @@ from .fly_errors import (
     GraphError,
     PathNotFoundError,
     BlockedEndpointError,
+    SimulationError,
+    OutputError,
+    OutputWriterError
 )
 
 __all__ = [
@@ -11,5 +14,8 @@ __all__ = [
     "ParsingError",
     "GraphError",
     "PathNotFoundError",
-    "BlockedEndpointError"
+    "BlockedEndpointError",
+    "SimulationError",
+    "OutputError",
+    "OutputWriterError"
 ]

@@ -1,10 +1,12 @@
+import planification as planif
+import simulation as sim
 import argparse
 import parser
 import errors
 import sys
 import graph
 import drones
-import planification as planif
+import display
 
 
 def default_paths(arg_parser: argparse.ArgumentParser) -> None:
@@ -29,7 +31,7 @@ def main() -> None:
     arg_parser = argparse.ArgumentParser(description="parser for fly-in")
     default_paths(arg_parser)
     args: argparse.Namespace = arg_parser.parse_args()
-    output: str = args.output
+    output_file: str = args.output
     map_path: str = args.map_path
     map_parser = parser.MapParser(map_path)
     try:
@@ -51,6 +53,19 @@ def main() -> None:
         sys.exit(1)
     drone_dict = create_drones(the_map)
     plan = planif.Planner(the_graph, route, drone_dict)
+    drones_plan = plan.create_plan()
+    try:
+        simulation = sim.Simulator(drones_plan, drone_dict, the_graph)
+        plan_moves = simulation.exec_simulation()
+    except errors.FlyinError as err:
+        print(f"Error simulating plan: \n{err}", file=sys.stderr)
+        sys.exit(1)
+    try:
+        output = display.OutputWriter(plan_moves, output_file)
+        output.execute_output()
+    except errors.FlyinError as err:
+        print(f"Output error: \n{err}", file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

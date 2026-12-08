@@ -16,3 +16,15 @@ class PathNotFoundError(FlyinError):
 
 class BlockedEndpointError(PathNotFoundError):
     pass
+
+
+class SimulationError(FlyinError):
+    pass
+
+
+class OutputError(FlyinError):
+    pass
+
+
+class OutputWriterError(OutputError):
+    pass
