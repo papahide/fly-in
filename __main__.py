@@ -66,6 +66,7 @@ def main() -> None:
     except errors.FlyinError as err:
         print(f"Output error: \n{err}", file=sys.stderr)
         sys.exit(1)
+    print(f"Turnos: {len(output.plan_lines)}")
 
 
 if __name__ == "__main__":
