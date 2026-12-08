@@ -1,13 +1,15 @@
 from .fly_errors import (
     FlyinError,
     ParsingError,
-    Grapherror,
-    SolutionError
+    GraphError,
+    PathNotFoundError,
+    BlockedEndpointError,
 )
 
 __all__ = [
     "FlyinError",
     "ParsingError",
-    "Grapherror",
-    "SolutionError"
+    "GraphError",
+    "PathNotFoundError",
+    "BlockedEndpointError"
 ]

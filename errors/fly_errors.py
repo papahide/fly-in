@@ -6,9 +6,13 @@ class ParsingError(FlyinError):
     pass
 
 
-class Grapherror(FlyinError):
+class GraphError(FlyinError):
     pass
 
 
-class SolutionError(FlyinError):
+class PathNotFoundError(FlyinError):
+    pass
+
+
+class BlockedEndpointError(PathNotFoundError):
     pass

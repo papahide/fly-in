@@ -154,7 +154,7 @@ class MapParser:
             raise errors.ParsingError(f"Error on line {line_nb}: "
                                       f"{err}") from err
         z_type, max_drones, color = self._process_metadata(metadata,
-                                                         line_nb)
+                                                           line_nb)
         if key in ("start_hub", "end_hub"):
             max_drones = None
         return struct.ZoneData(name, x, y, z_type, color, max_drones)
