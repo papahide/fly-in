@@ -18,13 +18,14 @@ class TimePathFinder:
         for neighbor in neighbors:
             n_zone = self.graph.get_zone(neighbor.name)
             if n_zone.z_type is not ZoneType.RESTRICTED:
-                if (self.reserv.is_free_conn(neighbor.connection, t + 1) 
-                    and self.reserv.is_free_zone(neighbor.name, t + 1)):
+                if (self.reserv.is_free_conn(neighbor.connection, t + 1)
+                        and self.reserv.is_free_zone(neighbor.name, t + 1)):
                     moves.append((neighbor.name, t + 1))
             else:
                 if ((self.reserv.is_free_conn(neighbor.connection, t + 1)
-                    and self.reserv.is_free_conn(neighbor.connection, t + 2))
-                    and self.reserv.is_free_zone(neighbor.name, t + 2)):
+                        and self.reserv.is_free_conn(
+                            neighbor.connection, t + 2))
+                        and self.reserv.is_free_zone(neighbor.name, t + 2)):
                     moves.append((neighbor.name, t + 2))
         return moves
 
@@ -52,14 +53,14 @@ class TimePathFinder:
                 next_zone = self.graph.get_zone(name)
                 if next_zone.z_type is ZoneType.PRIORITY and name != zone:
                     new_priority -= 1
-                if ((name, next_turn) not in best_cost 
-                    or new_priority < best_cost[(name, next_turn)]):
+                if ((name, next_turn) not in best_cost
+                        or new_priority < best_cost[(name, next_turn)]):
                     best_cost[(name, next_turn)] = new_priority
                     father_zone[(name, next_turn)] = (zone, turn)
                     heapq.heappush(queue, (next_turn, new_priority, name))
         raise errors.PathNotFoundError("Path error: No path was "
-                                        "found for this map. "
-                                        "Check the map and retry")
+                                       "found for this map. "
+                                       "Check the map and retry")
 
     def get_states(self,
                    final_state: tuple[str, int],

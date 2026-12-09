@@ -9,7 +9,7 @@ import drones
 import display
 
 
-def default_paths(arg_parser: argparse.ArgumentParser) -> None:
+def add_arguments(arg_parser: argparse.ArgumentParser) -> None:
     arg_parser.add_argument(
         "--map-path",
         default="maps/easy/01_linear_path.txt",
@@ -20,6 +20,11 @@ def default_paths(arg_parser: argparse.ArgumentParser) -> None:
         default="data_output.txt",
         help="Output file"
     )
+    arg_parser.add_argument(
+        "--visual",
+        action="store_true",
+        help="Use visual implementation"
+    )
 
 
 def create_drones(the_map: parser.MapData) -> dict[int, drones.DroneData]:
@@ -27,12 +32,9 @@ def create_drones(the_map: parser.MapData) -> dict[int, drones.DroneData]:
             for i in range(1, the_map.nb_drones + 1)}
 
 
-def main() -> None:
-    arg_parser = argparse.ArgumentParser(description="parser for fly-in")
-    default_paths(arg_parser)
-    args: argparse.Namespace = arg_parser.parse_args()
-    output_file: str = args.output
-    map_path: str = args.map_path
+def run_simulation(map_path: str) -> tuple[list[list[tuple[int, str]]],
+                                           graph.Graph,
+                                           dict[int, list[str]]]:
     map_parser = parser.MapParser(map_path)
     try:
         map_file_lines: list[str] = map_parser.open_map_file()
@@ -60,13 +62,29 @@ def main() -> None:
     except errors.FlyinError as err:
         print(f"Error simulating plan: \n{err}", file=sys.stderr)
         sys.exit(1)
-    try:
-        output = display.OutputWriter(plan_moves, output_file)
-        output.execute_output()
-    except errors.FlyinError as err:
-        print(f"Output error: \n{err}", file=sys.stderr)
-        sys.exit(1)
-    print(f"Turnos: {len(output.plan_lines)}")
+    return plan_moves, the_graph, drones_plan
+
+
+def main() -> None:
+    arg_parser = argparse.ArgumentParser(description="parser for fly-in")
+    add_arguments(arg_parser)
+    args: argparse.Namespace = arg_parser.parse_args()
+    output_file: str = args.output
+    map_path: str = args.map_path
+    visual: bool = args.visual
+    if not visual:
+        plan_moves, the_graph, _ = run_simulation(map_path)
+        try:
+            output = display.OutputWriter(plan_moves, output_file, the_graph)
+            output.execute_output()
+        except errors.FlyinError as err:
+            print(f"Output error: \n{err}", file=sys.stderr)
+            sys.exit(1)
+    else:
+        menu = display.MapMenu("maps")
+        plan_moves, the_graph, drones_plan = run_simulation(menu.choose_map())
+        vis_display = display.Visualization(the_graph, drones_plan, plan_moves)
+        vis_display.run_visualization()
 
 
 if __name__ == "__main__":

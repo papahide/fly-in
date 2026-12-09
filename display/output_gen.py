@@ -1,3 +1,5 @@
+from graph import Graph
+from .colors import Colors
 import pathlib
 import errors
 
@@ -5,11 +7,29 @@ import errors
 class OutputWriter:
     def __init__(self,
                  plan_moves: list[list[tuple[int, str]]],
-                 output_file: str) -> None:
+                 output_file: str,
+                 graph: Graph) -> None:
         self.plan_moves = plan_moves
         self.output_file = output_file
+        self.graph = graph
         self.plan_lines = self._format_plan()
+        self.plan_colored_lines = self._format_plan_color()
         self.output_dir = pathlib.Path("output")
+
+    def _format_plan_color(self) -> list[str]:
+        formatted: list[str] = []
+        for turn in self.plan_moves:
+            position: list[str] = []
+            for drone, location in turn:
+                if "-" in location:
+                    position.append(f"D{drone}-{location}")
+                else:
+                    zone = self.graph.get_zone(location)
+                    color = Colors.ALL_COLORS.get(zone.color or "", "")
+                    position.append(f"D{drone}-"f"{color}"
+                                    f"{location}{Colors.RESET}")
+            formatted.append(" ".join(position))
+        return formatted
 
     def _format_plan(self) -> list[str]:
         formatted: list[str] = []
@@ -29,7 +49,7 @@ class OutputWriter:
                                            f"output file: {err}") from err
 
     def _print_output_on_terminal(self) -> None:
-        for line in self.plan_lines:
+        for line in self.plan_colored_lines:
             print(line)
 
     def execute_output(self) -> None:

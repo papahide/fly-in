@@ -20,7 +20,10 @@ class Planner:
         last_turn = 0
         for drone_id in self.drones:
             limit = last_turn + self.route.total_cost
-            positions = self.time_path_finder.create_states_plan(self.graph.start, self.graph.end, limit)
+            positions = (
+                self.time_path_finder.create_states_plan(self.graph.start,
+                                                         self.graph.end,
+                                                         limit))
             self.plan[drone_id] = positions
             last_turn = max(last_turn, (len(positions) - 1))
         return self.plan
