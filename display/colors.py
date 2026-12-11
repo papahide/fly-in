@@ -1,4 +1,13 @@
 class Colors:
+    """Translate map color names into ANSI escape codes for the terminal.
+
+    Render color names absent from the mapping without color.
+
+    Attributes:
+        RESET: ANSI code that restores the terminal's default color.
+        ALL_COLORS: Mapping from color names to ANSI escape codes.
+    """
+
     RESET = "\033[0m"
 
     ALL_COLORS: dict[str, str] = {
